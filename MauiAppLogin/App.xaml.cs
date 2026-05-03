@@ -7,11 +7,18 @@ namespace MauiAppLogin
         public App()
         {
             InitializeComponent();
+
+            MainPage = new AppShell();
         }
 
         protected override Window CreateWindow(IActivationState? activationState)
         {
-            return new Window(new AppShell());
+            var Window = base.CreateWindow(activationState);
+
+            Window.Width = 400;
+            Window.Height = 700;
+
+            return Window;
         }
     }
 }
